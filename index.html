@@ -74,6 +74,12 @@ summary{cursor:pointer;text-transform:uppercase;letter-spacing:1.2px;font-size:1
 .hint{background:var(--panel);border:1px solid var(--line2);padding:16px 18px;margin:18px;font-size:14px;line-height:1.55;color:var(--sec)}
 .hint b{color:#fff}
 .foot{margin:26px 18px 0;font-size:11px;color:#6B6C72}
+details.setupbox{margin:0;color:var(--text);font-size:inherit}
+details.setupbox>summary{list-style:none;margin:0;cursor:pointer;align-items:center}
+details.setupbox>summary::-webkit-details-marker{display:none}
+.chev{width:12px;height:12px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:rotate(45deg);margin:0 6px 6px 0;transition:transform .2s}
+details.setupbox[open] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.setupbody{padding-top:20px}
 </style>
 </head>
 <body>
@@ -115,8 +121,9 @@ summary{cursor:pointer;text-transform:uppercase;letter-spacing:1.2px;font-size:1
       <p class="note" id="volNote" hidden>Volume-Menü ist aus – der DSP läuft mit voller Lautstärke.</p>
     </section>
 
-    <section class="card">
-      <div class="ch"><span class="ct">Setup</span></div>
+    <details class="card setupbox">
+      <summary class="ch"><span class="ct">Setup</span><span class="chev" aria-hidden="true"></span></summary>
+      <div class="setupbody">
       <div class="lbl">Display-Farbe am Controller</div>
       <div class="dots" id="dots"></div>
       <hr>
@@ -127,7 +134,8 @@ summary{cursor:pointer;text-transform:uppercase;letter-spacing:1.2px;font-size:1
       <hr>
       <div class="lbl">Display-Helligkeit</div>
       <div class="bright" id="bright"></div>
-    </section>
+      </div>
+    </details>
   </div>
 
   <details>
